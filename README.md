@@ -17,7 +17,6 @@ cd data
 Create a new directory for MS-COCO and download the training and validation images:
 
 ```
-
 mkdir mscoco && cd mscoco
 wget http://images.cocodataset.org/zips/train2014.zip
 unzip train2014.zip
@@ -40,7 +39,6 @@ Parse the datasets:
 Once all the files are in place, parse both datasets with these scripts:
 
 ```
-
 python data_prep/pcoco.py
 python data_prep/pflickr30k.py
 ```
@@ -65,15 +63,15 @@ Run the following command. This process will take some time as it extracts embed
 
 python data_prep/gen_embeddings.py --datadir datasets/mscoco --data mscoco --vis-encoder RN50x64
 ```
-###Computing Mappings
+### Computing Mappings
 Before computing the mappings, you will need to download the English spaCy pipeline for stop-word removal.
 
 Download spaCy:
-```python -m spacy download en_core_web_sm
+```
+python -m spacy download en_core_web_sm
 ```
 
 Now, you can compute the mappings by executing this command:
-
 ```
 python align_captions.py --dataset mscoco --vis-encoder RN50x64
 ```
@@ -87,7 +85,6 @@ Finally, you can generate captions for the MS-COCO and Flickr30k datasets.
 Generate captions on the test split with the following command:
 
 ```
-
 python generate_captions.py --k 18 --mscoco --vis-encoder RN50x64 --train-method linear_reg --decoding greedy
 ```
 - Flickr30k:
@@ -111,10 +108,10 @@ The metrics, including BLEU, CIDEr-D, Rouge-L, and SPICE, are computed using the
 ## Citation
 If you find this code or our research useful, please cite our paper:
 
-ACM Reference Format:
-`
-Amit Kumar Jaiswal, Haiming Liu, Ingo Frommholz. 2025. Multimodal RAG Enhanced Visual Description. In Proceedings of the 34th ACM International Conference on Information and Knowledge Management (CIKM ’25), November 10–14, 2025, Seoul, Republic of Korea. ACM, Seoul, Korea, 10 pages. https://doi.org/10.1145/3746252.3760826
-`
+*ACM Reference Format*:
+
+Amit Kumar Jaiswal, Haiming Liu, Ingo Frommholz. 2025. Multimodal RAG Enhanced Visual Description. In Proceedings of the 34th ACM International Conference on Information and Knowledge Management (CIKM ’25), November 10–14, 2025, Seoul, Republic of Korea. ACM, Seoul, Korea, 5 pages. https://doi.org/10.1145/3746252.3760826
+
 *BibTeX*:
 ```
 @inproceedings{jaiswal2025multimodal,
